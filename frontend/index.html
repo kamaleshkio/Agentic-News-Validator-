@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic News Validator | AI Truth Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Agentic <span class="accent">News Validator</span></h1>
+            <p>Production-Ready AI Intelligence for Fact-Checking & Verification</p>
+        </header>
+
+        <main>
+            <section class="input-card card">
+                <h3>Verify a Claim</h3>
+                <p class="subtitle">Enter news text or upload an image to check its authenticity.</p>
+                <div class="input-group">
+                    <textarea id="newsInput" placeholder="Paste news text or URL here..."></textarea>
+                    
+                    <div class="upload-container">
+                        <label for="imageInput" class="upload-label">
+                            <span class="icon">📷</span>
+                            <span>Upload Image (Optional)</span>
+                        </label>
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                        <div id="imagePreview" class="image-preview hidden">
+                            <img src="" alt="Preview">
+                            <button id="removeImg" class="remove-btn">&times;</button>
+                        </div>
+                    </div>
+
+                    <button id="verifyBtn">Verify Now</button>
+                </div>
+            </section>
+
+            <section id="loadingState" class="loading-container hidden">
+                <div class="loader"></div>
+                <p>Agent is scanning global sources and visual intelligence...</p>
+            </section>
+
+            <section id="resultArea" class="result-container hidden">
+                <div class="result-card card">
+                    <div class="result-header">
+                        <div id="verdictBadge" class="badge">VERDICT</div>
+                        <div class="confidence-container">
+                            <span class="label">Confidence</span>
+                            <div class="progress-bar">
+                                <div id="confidenceFill" class="progress-fill"></div>
+                            </div>
+                            <span id="confidenceText" class="value">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="result-body">
+                        <div class="section-block">
+                            <h4>Extracted Claim</h4>
+                            <p id="extractedClaim" class="content-text"></p>
+                        </div>
+
+                        <div class="section-block">
+                            <h4>AI Reasoning & Explanation</h4>
+                            <p id="explanationText" class="content-text reasoning"></p>
+                            <div class="insights-container" style="margin-top: 1rem;">
+                                <h5 style="color: var(--text-secondary); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 0.5rem;">Key Data Insights</h5>
+                                <ul id="insightsList" class="sources-list"></ul>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h4>Supporting Evidence</h4>
+                            <p id="synthesizedEvidence" class="content-text reasoning" style="border-left-color: var(--accent-secondary);"></p>
+                        </div>
+
+                        <div id="multimodalSection" class="section-block hidden">
+                            <h4>Multimodal Analysis</h4>
+                            <div class="multimodal-grid">
+                                <div class="ocr-results">
+                                    <h5>Extracted Image Metadata</h5>
+                                    <p id="ocrText" class="content-text small"></p>
+                                </div>
+                                <div class="lens-results">
+                                    <h5>Visual Source Matches</h5>
+                                    <ul id="lensList" class="sources-list"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h4>Trusted Sources</h4>
+                            <ul id="sourcesList" class="sources-list"></ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 AI News Validator. Powered by Advanced Agentic Intelligence.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

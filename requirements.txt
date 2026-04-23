@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+requests
+python-dotenv
+pydantic
+openai
+easyocr
+selenium
+webdriver-manager
+opencv-python
+python-multipart
+torch
+torchvision
+torchaudio
